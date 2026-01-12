@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Buku</title>
+</head>
+<body>
+
+<center>
+    <h2>PERPUSTAKAAN SMK N 1 ENREKANG</h2>
+    <hr width="80%">
+</center>
+
+<table width="100%" border="1" cellspacing="0" cellpadding="8">
+    <tr>
+
+        <!-- SIDEBAR -->
+        <td width="20%" valign="top" align="center">
+            <h3>MENU</h3>
+            <hr>
+
+            <table width="100%" cellpadding="5">
+                <tr><td><button onclick="location.href='/dashboard-admin'" style="width:100%">Home</button></td></tr>
+                <tr><td><button onclick="location.href='/edit-profil-admin'" style="width:100%">Edit Profil</button></td></tr>
+                <tr><td><button onclick="location.href='/lupa-sandi'" style="width:100%">Lupa Sandi</button></td></tr>
+                <tr><td><button onclick="location.href='/peminjaman'" style="width:100%">Peminjaman</button></td></tr>
+                <tr><td><button onclick="location.href='/listbuku'" style="width:100%">List Buku</button></td></tr>
+                <tr><td><button onclick="location.href='/pengembalian'" style="width:100%">Pengembalian</button></td></tr>
+                <tr><td><button onclick="location.href='/biayadenda'" style="width:100%">Biaya Denda</button></td></tr>
+                <tr><td><button onclick="location.href='/manajemenbuku'" style="width:100%">Manajemen Buku</button></td></tr>
+            </table>
+
+            <br>
+
+            <form action="/logout" method="POST">
+                @csrf
+                <button type="submit" style="width:100%">Logout</button>
+            </form>
+        </td>
+
+        <!-- KONTEN -->
+        <td width="80%" valign="top">
+
+            <table width="100%" cellpadding="5">
+                <tr>
+                    <td>
+                        <h3>Daftar Buku Perpustakaan</h3>
+                    </td>
+                    <td align="right">
+                        <button onclick="location.href='/tambahbuku'">
+                            + Tambahkan Buku
+                        </button>
+                    </td>
+                </tr>
+            </table>
+
+            <hr>
+
+            <table border="1" width="100%" cellspacing="0" cellpadding="8">
+                <tr align="center">
+                    <th>ID</th>
+                    <th>Judul Buku</th>
+                    <th>Penerbit</th>
+                    <th>Jenis Buku</th>
+                    <th>Aksi</th>
+                </tr>
+
+                @forelse ($buku as $item)
+                <tr align="center">
+                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $item->judul_buku }}</td>
+                    <td>{{ $item->penerbit }}</td>
+                    <td>{{ $item->jenis_buku }}</td>
+                    <td>
+                        <button onclick="location.href='/editbuku/{{ $item->id }}'">Edit</button>
+                        <form action="/hapusbuku/{{ $item->id }}" method="POST" style="display:inline;">
+                            @csrf
+                            @method('DELETE')
+                            <button onclick="return confirm('Yakin ingin menghapus buku ini?')">
+                                Hapus
+                            </button>
+                        </form>
+
+                    </td>
+                </tr>
+                @empty
+                <tr align="center">
+                    <td colspan="5">Data buku belum tersedia</td>
+                </tr>
+                @endforelse
+
+            </table>
+
+        </td>
+    </tr>
+</table>
+
+<br>
+<center>
+    <hr width="60%">
+    <p>© 2025 Perpustakaan SMK N 1 Enrekang</p>
+</center>
+
+</body>
+</html>
